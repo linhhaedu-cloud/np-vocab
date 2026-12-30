@@ -1,6 +1,6 @@
 # NP Vocabulary Exercises
 
-Bài tập từ vựng Pre-IELTS, IELTS Level 1 và Level 2 (Unit 1-3) cho học sinh NP.
+Bài tập từ vựng Pre-IELTS, IELTS Level 1 và Level 2 (Unit 1-4) cho học sinh NP.
 
 - Trang học sinh: https://linhhaedu-cloud.github.io/np-vocab/
 - Trang cô theo dõi tiến độ: `teacher.html` (cần mã giáo viên)
