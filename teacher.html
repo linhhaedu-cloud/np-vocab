@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>NP Vocabulary · Theo dõi tiến độ</title>
+<style>
+body{margin:0;font:15px/1.5 system-ui,Arial,sans-serif;background:#f6f7f9;color:#17202a}main{max-width:1100px;margin:auto;padding:18px}
+h1{font-size:1.4rem}h2{font-size:1.1rem;margin:26px 0 8px}.card{background:#fff;border-radius:10px;padding:14px;box-shadow:0 1px 3px #0002;overflow-x:auto}
+.kpi{display:flex;gap:12px;flex-wrap:wrap}.kpi div{background:#fff;border-radius:10px;padding:12px 18px;box-shadow:0 1px 3px #0002}.kpi b{font-size:1.6rem;display:block;color:#0e7490}
+table{border-collapse:collapse;font-size:13px}td,th{padding:4px 6px;text-align:left;white-space:nowrap}th{color:#434b63;font-weight:600}
+.hm td.c{width:16px;height:16px;border:1px solid #fff;background:#e5e8ee;padding:0}.hm td.c.on1{background:#9fd8e6}.hm td.c.on2{background:#3da5c0}.hm td.c.on3{background:#0e7490}
+.bar{display:inline-block;height:12px;border-radius:3px;background:#0e7490;vertical-align:middle}.bar.w{background:#c2410c}.bg{display:inline-block;width:140px;background:#e5e8ee;border-radius:3px;margin-right:6px}
+input,button{font:inherit;padding:8px 10px;border-radius:6px;border:1px solid #9aa3bf}button{background:#0e7490;color:#fff;border:0;cursor:pointer}
+.low{color:#a3261a;font-weight:600}.note{color:#434b63;font-size:13px}
+</style></head><body><main>
+<h1>NP Vocabulary · Tiến độ và chuyên cần</h1>
+<div id="login" class="card"><p>Nhập mã giáo viên (TEACHER_KEY trong Apps Script).</p><input id="k" type="password" placeholder="Mã giáo viên"> <button id="go">Xem</button> <span id="err" class="low"></span></div>
+<div id="out" hidden>
+<div class="kpi" id="kpi"></div>
+<h2>Chuyên cần 28 ngày gần nhất (ô đậm = có làm bài trong ngày)</h2><div class="card"><div id="att"></div></div>
+<h2>Điểm tốt nhất trung bình theo học sinh và unit</h2><div class="card"><div id="prog"></div></div>
+<h2>Bài viết đã nộp</h2><div class="card"><div id="wr"></div><p class="note">Bài viết được chấm hàng loạt sau hạn nộp. Điểm, sửa lỗi và cách nâng cấp được ghi vào sheet Writing; đánh dấu "x" ở cột released để học sinh xem được.</p></div>
+</div>
+<script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=n=>String(n).trim().replace(/\s+/g," ").toLowerCase();
+$("go").onclick=async()=>{
+  $("err").textContent="";const ep=(window.NPV||{}).endpoint;if(!ep){$("err").textContent="config.js chưa có endpoint";return}
+  try{const j=await (await fetch(ep+"?action=summary&key="+encodeURIComponent($("k").value))).json();
+    if(j.error){$("err").textContent="Sai mã";return}render(j);$("login").hidden=true;$("out").hidden=false}catch(e){$("err").textContent="Không tải được dữ liệu"}};
+function day(ts){return new Date(ts).toLocaleDateString("sv-SE")}
+function render(d){
+  const people=new Map();const P=n=>{const k=norm(n);if(!people.has(k))people.set(k,{name:String(n).trim(),days:{},best:{}});return people.get(k)};
+  d.open.forEach(r=>{P(r.name).days[day(r.ts)]=(P(r.name).days[day(r.ts)]||0)+1});
+  const units={};
+  d.results.forEach(r=>{const p=P(r.name);p.days[day(r.ts)]=(p.days[day(r.ts)]||0)+2;const u=r.unit;(units[u]=units[u]||new Set()).add(r.ex);
+    const pc=r.total?r.score/r.total:0;const k=u+"|"+r.ex;p.best[k]=Math.max(p.best[k]||0,pc)});
+  const wr={};d.writing.forEach(r=>{const p=P(r.name);p.days[day(r.ts)]=(p.days[day(r.ts)]||0)+3;wr[norm(r.name)]=wr[norm(r.name)]||{n:0,g:0};wr[norm(r.name)].n++;if(r.graded)wr[norm(r.name)].g++});
+  const list=[...people.values()].sort((a,b)=>a.name.localeCompare(b.name));
+  const dates=[...Array(28)].map((_,i)=>day(Date.now()-(27-i)*864e5));
+  const act=p=>dates.filter(x=>p.days[x]).length;
+  const avgAll=(()=>{let s=0,n=0;list.forEach(p=>Object.values(p.best).forEach(v=>{s+=v;n++}));return n?Math.round(100*s/n):0})();
+  $("kpi").innerHTML=`<div><b>${list.length}</b>học sinh</div><div><b>${d.results.length}</b>lượt nộp bài</div><div><b>${avgAll}%</b>điểm tốt nhất TB</div><div><b>${d.writing.length}</b>bài viết (${d.writing.filter(x=>x.graded).length} đã chấm)</div>`;
+  $("att").innerHTML="<table class=hm><tr><th>Học sinh</th>"+dates.map(x=>`<th title="${x}" style="font-weight:400;font-size:10px">${x.slice(8)}</th>`).join("")+"<th>Số ngày</th></tr>"+
+    list.map(p=>`<tr><td>${esc(p.name)}</td>`+dates.map(x=>{const v=p.days[x]||0;return `<td class="c ${v?v>3?"on3":v>1?"on2":"on1":""}" title="${x}"></td>`}).join("")+`<td class="${act(p)<4?"low":""}">${act(p)}/28</td></tr>`).join("")+"</table>";
+  const U=Object.keys(units).sort();
+  $("prog").innerHTML="<table><tr><th>Học sinh</th>"+U.map(u=>`<th>${esc(u)}</th>`).join("")+"</tr>"+list.map(p=>`<tr><td>${esc(p.name)}</td>`+U.map(u=>{const ex=[...units[u]];const done=ex.filter(e=>p.best[u+"|"+e]!=null);const avg=done.length?done.reduce((s,e)=>s+p.best[u+"|"+e],0)/done.length:0;
+    return `<td><span class=bg><span class=bar style="width:${Math.round(avg*100*1.4*(done.length/ex.length))}px"></span></span>${done.length}/${ex.length} bài · ${Math.round(avg*100)}%</td>`}).join("")+"</tr>").join("")+"</table>";
+  $("wr").innerHTML="<table><tr><th>Học sinh</th><th>Đã nộp</th><th>Đã chấm</th></tr>"+list.filter(p=>wr[norm(p.name)]).map(p=>{const w=wr[norm(p.name)];return `<tr><td>${esc(p.name)}</td><td>${w.n}</td><td>${w.g}</td></tr>`}).join("")+"</table>";
+}
+</script></main></body></html>
