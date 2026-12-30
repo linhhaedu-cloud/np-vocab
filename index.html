@@ -1,68 +1,64 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NP Vocabulary · Pre-IELTS, IELTS Level 1, Level 2</title>
-<meta name="description" content="Bài tập từ vựng Pre-IELTS, IELTS Level 1 và Level 2 cho học sinh NP.">
+<title>IELTS Homework</title>
+<meta name="description" content="IELTS homework: bài tập từ vựng Pre-IELTS, IELTS Level 1 và Level 2.">
 <link rel="stylesheet" href="fonts.css">
 <style>
-:root{--bg:#f5f7fb;--card:#fff;--ink:#17233a;--mute:#5b6b84;--line:#cfd8e6}
+:root{--bg:#f5f7fb;--card:#fff;--ink:#17233a;--mute:#5b6b84;--line:#cfd8e6;--acc:#12305a;--accsoft:#e6eef9;--accink:#12305a;--hl:#ffe36e}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.55 Lexend,"Segoe UI",system-ui,sans-serif}
-.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+body{margin:0;background:#dfe5ee;color:var(--ink);font:24px/1.45 Lexend,"Segoe UI",system-ui,sans-serif;padding:28px 16px}
 h1,h2,h3{font-family:Fredoka,Lexend,system-ui,sans-serif;margin:0}
-.hero{background:linear-gradient(180deg,#e6f0fb 0%,var(--bg) 100%);padding:46px 0 10px;position:relative;overflow:hidden}
-.hero .tag{display:inline-block;background:#fff;border:2px solid var(--line);border-radius:999px;padding:4px 16px;font-size:16px;font-weight:600;color:var(--mute)}
-.hero h1{font-size:clamp(40px,7vw,68px);line-height:1.08;margin:14px 0 10px;color:#12305a}
-.hero p{font-size:clamp(19px,2.4vw,24px);max-width:640px;color:var(--mute);margin:0 0 18px}
-.hero svg{display:block;width:100%;height:auto;margin-top:6px}
-.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:26px 0 8px}
-.lv{--acc:#0f766e;--ink2:#064e48;--soft:#d9f3ef;background:var(--card);border:2px solid var(--line);border-top:10px solid var(--acc);border-radius:18px;padding:22px 22px 24px;box-shadow:0 4px 18px #1a2b4814}
-.lv.l1{--acc:#c2410c;--ink2:#7a3a00;--soft:#fff0dc}.lv.l2{--acc:#1d4ed8;--ink2:#12347f;--soft:#e0e9ff}
-.lv .camp{display:inline-block;background:var(--soft);color:var(--ink2);border-radius:999px;padding:2px 14px;font-size:15px;font-weight:700;letter-spacing:.02em}
-.lv h2{font-size:34px;color:var(--acc);margin:10px 0 14px}.lv .band{color:var(--mute);font-size:17px;margin:0 0 14px}
-.lv a{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 0;padding:14px 18px;background:var(--soft);color:var(--ink2);border:2px solid var(--acc);border-radius:12px;text-decoration:none;font-weight:600;font-size:21px;transition:.15s}
-.lv a:hover,.lv a:focus-visible{background:var(--acc);color:#fff;transform:translateY(-2px);outline:none}
-.lv a span{font-weight:400;font-size:16px;opacity:.85}
-section.how{margin:40px 0 10px}section.how h2{font-size:34px;color:#12305a;margin-bottom:14px}
+.stage{max-width:1180px;margin:0 auto;background:var(--bg);border-radius:10px;box-shadow:0 6px 30px #0003;overflow:hidden}
+.tag{height:54px;background:var(--acc);color:#fff;font-size:20px;font-weight:600;padding:0 34px;display:flex;align-items:center;justify-content:space-between;gap:12px;white-space:nowrap;overflow:hidden}
+.tag .mins{background:#fff;color:var(--accink);border-radius:14px;padding:2px 14px;font-size:19px;font-weight:700}
+.hero{padding:44px 44px 0;background:linear-gradient(180deg,#e6f0fb,var(--bg));position:relative}
+.hero h1{font-size:clamp(46px,8vw,84px);line-height:1.04;color:var(--acc);margin:0 0 10px}
+.hero h1 mark{background:linear-gradient(transparent 62%,var(--hl) 62%);color:inherit;padding:0 4px}
+.hero p{margin:0;color:var(--mute);font-size:clamp(20px,2.6vw,27px);max-width:680px}
+.hero svg{display:block;width:calc(100% + 88px);margin:14px -44px 0;height:auto}
+.body{padding:26px 44px 12px}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.lv{--acc:#0f766e;--accink:#064e48;--accsoft:#d9f3ef;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 3px 14px #1a2b4812}
+.lv.l1{--acc:#c2410c;--accink:#7a3a00;--accsoft:#fff0dc}.lv.l2{--acc:#1d4ed8;--accink:#12347f;--accsoft:#e0e9ff}
+.lv .hd{background:var(--acc);color:#fff;padding:7px 20px;font-size:18px;font-weight:600;display:flex;justify-content:space-between}
+.lv .hd b{background:#fff;color:var(--accink);border-radius:14px;padding:0 12px;font-size:16px}
+.lv .in{padding:14px 20px 22px}.lv h2{font-size:38px;color:var(--acc);margin:4px 0 14px}
+.units{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.units a{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 4px;background:var(--accsoft);color:var(--accink);border:1px solid var(--acc);border-radius:8px;text-decoration:none;font:700 38px/1 Fredoka,sans-serif;transition:.15s}
+.units a small{font:500 15px Lexend,sans-serif;margin-bottom:4px}
+.units a:hover,.units a:focus-visible{background:var(--acc);color:#fff;transform:translateY(-2px);outline:none}
+h2.sec{font-size:38px;color:var(--acc);margin:34px 0 12px}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
-.step{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px 18px;counter-increment:s;font-size:18px}
-.step:before{content:counter(s);display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#12305a;color:#fff;font:700 20px Fredoka,sans-serif;margin-bottom:8px}
-.step b{display:block;font-size:20px;margin-bottom:2px}
-.note{margin:22px 0;background:#fff8dd;border:2px solid #f0d36a;border-radius:14px;padding:14px 20px;font-size:18px}
-footer{margin:36px 0 40px;color:var(--mute);font-size:16px;text-align:center}footer a{color:var(--mute)}
-@media(max-width:900px){.levels{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){body{font-size:18px}.steps{grid-template-columns:1fr}.hero{padding-top:30px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style></head><body>
-<header class="hero"><div class="wrap">
-<span class="tag">Linh · NP English</span>
-<h1>NP Vocabulary</h1>
-<p>Học từ, làm bài, nộp bài. Cô xem tiến độ và chuyên cần của em mỗi tuần.</p>
-<svg viewBox="0 0 1100 150" aria-hidden="true" role="img"><path d="M0 150V110L120 60l90 50 110-80 120 90 100-60 130 100 120-70 110 60 120-40 100 40v40z" fill="#c9dcf3"/><path d="M0 150V125L160 85l110 55 130-70 140 80 120-50 150 70 110-40 180 50v25z" fill="#a9c6e8"/><path d="M820 150L930 40l110 110z" fill="#1d4ed8" opacity=".9"/><path d="M930 40l-26 26 22-8 14 14 12-18 14 10z" fill="#fff"/><path d="M930 40v-26" stroke="#12305a" stroke-width="4"/><path d="M930 14l30 9-30 9z" fill="#c2410c"/><path d="M540 150L600 90l60 60z" fill="#c2410c" opacity=".85"/><path d="M230 150L275 105l45 45z" fill="#0f766e" opacity=".9"/></svg>
-</div></header>
-<main class="wrap">
+.step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:19px;line-height:1.45;counter-increment:s}
+.step:before{content:counter(s);display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;font:700 19px Fredoka,sans-serif;margin-bottom:6px}
+.step b{display:block;font-size:22px;color:var(--accink)}
+.note{margin:18px 0 8px;background:#fff8dd;border:1px solid #f0d36a;border-radius:10px;padding:10px 20px;font-size:19px}
+.bar{border-top:2px solid var(--line);background:#fff;min-height:54px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:19px;color:var(--mute);padding:8px 16px;margin-top:22px;text-align:center}
+@media(max-width:900px){.levels{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.hero,.body{padding-left:22px;padding-right:22px}.hero svg{width:calc(100% + 44px);margin-left:-22px}body{font-size:20px}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}body{padding:0}.stage{border-radius:0}.tag{padding:0 18px;font-size:17px}.tag .mins{font-size:15px}.bar{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="stage">
+<div class="tag"><span>IELTS Homework</span><span class="mins">Pre · Level 1 · Level 2</span></div>
+<header class="hero">
+<h1>IELTS <mark>Homework</mark></h1>
+<p>Học từ, làm bài, nộp bài. Cô theo dõi tiến độ và chuyên cần của em mỗi tuần.</p>
+<svg viewBox="0 0 1100 150" aria-hidden="true"><path d="M0 150V110L120 60l90 50 110-80 120 90 100-60 130 100 120-70 110 60 120-40 100 40v40z" fill="#c9dcf3"/><path d="M0 150V125L160 85l110 55 130-70 140 80 120-50 150 70 110-40 180 50v25z" fill="#a9c6e8"/><path d="M820 150L930 40l110 110z" fill="#1d4ed8" opacity=".9"/><path d="M930 40l-26 26 22-8 14 14 12-18 14 10z" fill="#fff"/><path d="M930 40v-26" stroke="#12305a" stroke-width="4"/><path d="M930 14l30 9-30 9z" fill="#c2410c"/><path d="M540 150L600 90l60 60z" fill="#c2410c" opacity=".85"/><path d="M230 150L275 105l45 45z" fill="#0f766e" opacity=".9"/></svg>
+</header>
+<div class="body">
 <div class="levels">
- <article class="lv"><span class="camp">Base Camp</span><h2>Pre-IELTS</h2>
-  <a href="IELTS_Pre_Unit_1_Vocabulary_Exercises.html">Unit 1</a>
-  <a href="IELTS_Pre_Unit_2_Vocabulary_Exercises.html">Unit 2</a>
-  <a href="IELTS_Pre_Unit_3_Vocabulary_Exercises.html">Unit 3</a></article>
- <article class="lv l1"><span class="camp">The Trail</span><h2>IELTS Level 1</h2>
-  <a href="IELTS_Level_1_Unit_1_Vocabulary_Exercises.html">Unit 1</a>
-  <a href="IELTS_Level_1_Unit_2_Vocabulary_Exercises.html">Unit 2</a>
-  <a href="IELTS_Level_1_Unit_3_Vocabulary_Exercises.html">Unit 3</a></article>
- <article class="lv l2"><span class="camp">The Summit</span><h2>IELTS Level 2</h2>
-  <a href="IELTS_Level_2_Unit_1_Vocabulary_Exercises.html">Unit 1</a>
-  <a href="IELTS_Level_2_Unit_2_Vocabulary_Exercises.html">Unit 2</a>
-  <a href="IELTS_Level_2_Unit_3_Vocabulary_Exercises.html">Unit 3</a></article>
+ <article class="lv"><div class="hd"><span>Base Camp</span><b>Pre</b></div><div class="in"><h2>Pre-IELTS</h2><div class="units"><a href="IELTS_Pre_Unit_1_Vocabulary_Exercises.html"><small>Unit</small>1</a><a href="IELTS_Pre_Unit_2_Vocabulary_Exercises.html"><small>Unit</small>2</a><a href="IELTS_Pre_Unit_3_Vocabulary_Exercises.html"><small>Unit</small>3</a></div></div></article>
+ <article class="lv l1"><div class="hd"><span>The Trail</span><b>L1</b></div><div class="in"><h2>IELTS Level 1</h2><div class="units"><a href="IELTS_Level_1_Unit_1_Vocabulary_Exercises.html"><small>Unit</small>1</a><a href="IELTS_Level_1_Unit_2_Vocabulary_Exercises.html"><small>Unit</small>2</a><a href="IELTS_Level_1_Unit_3_Vocabulary_Exercises.html"><small>Unit</small>3</a></div></div></article>
+ <article class="lv l2"><div class="hd"><span>The Summit</span><b>L2</b></div><div class="in"><h2>IELTS Level 2</h2><div class="units"><a href="IELTS_Level_2_Unit_1_Vocabulary_Exercises.html"><small>Unit</small>1</a><a href="IELTS_Level_2_Unit_2_Vocabulary_Exercises.html"><small>Unit</small>2</a><a href="IELTS_Level_2_Unit_3_Vocabulary_Exercises.html"><small>Unit</small>3</a></div></div></article>
 </div>
-<section class="how"><h2>Cách làm bài</h2>
+<h2 class="sec">Cách làm bài</h2>
 <div class="steps">
- <div class="step"><b>Nhập tên</b>Một chữ hoặc họ tên. Lần nào cũng dùng đúng một tên.</div>
+ <div class="step"><b>Nhập tên</b>Một chữ hoặc họ tên, lần nào cũng dùng đúng một tên.</div>
  <div class="step"><b>Học từ</b>Mở tab “Từ vựng”, nghe và đọc to từng từ.</div>
  <div class="step"><b>Làm bài tập</b>Bấm “Nộp bài” để chấm và xem đáp án ngay.</div>
  <div class="step"><b>Nộp bài viết</b>Cô chấm sau hạn nộp, em bấm “Xem nhận xét của cô”.</div>
 </div>
-<p class="note">Làm lại bao nhiêu lần cũng được. Cô tính điểm tốt nhất và số ngày em có làm bài.</p></section>
-</main>
-<footer>NP Vocabulary · <a href="teacher.html">Dành cho cô</a></footer>
-</body></html>
+<p class="note">Làm lại bao nhiêu lần cũng được. Cô tính điểm tốt nhất và số ngày em có làm bài.</p>
+</div>
+<div class="bar">By Ms. Hạ Thuỳ Linh - 0902701076</div>
+</div></body></html>
